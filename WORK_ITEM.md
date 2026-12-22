@@ -1,0 +1,87 @@
+# ADRDGN Forcing — 工單與驗收紀錄
+
+## WO-M0-001
+
+- Owner 授權：M0 治理規劃已正式批准，允許建立 Owner 帳號下的公開儲存庫 `ADRDGN-Forcing`，提交與推送四份治理文件。
+- 執行者：MAIN Own Worker（Codex）。
+- 責任與交接：STUDENT-MAIN Brain 獨立審查、判定 `PASS` 及授權下一工單。
+- M0 狀態：`PENDING_MAIN_ACCEPTANCE`。只有 STUDENT-MAIN Brain 能在遠端獨立審查後判定 `PASS`。
+- 唯讀範圍：確認 Owner 指定專案根目錄、Git 狀態、既有治理檔；依工單核對 GitHub 帳號及遠端狀態。
+- 寫入範圍：以下四份治理文件、Git 初始化與提交所需的儲存庫中繼資料、此次核准的 GitHub 公開儲存庫。
+- 四份交付物：`AGENTS.md`（團隊分工、邊界與 Git 規則）、`ROADMAP.md`（M0–M5）、`WORK_ITEM.md`（工單及驗收紀錄）、`DECISIONS.md`（Owner 決策）。
+- 公開範圍：僅四份治理文件。模型程式、資料集、權重、研究結果、論文原稿、審稿原文、本機絕對路徑與憑證留在原處。
+
+### 驗收條件
+
+1. 確認專案根目錄、Owner 帳號與全新 Git 歷史，保留仍有效的既有治理規則。
+2. 四份文件完整覆蓋工單要求；M1 記錄 `HOLD / NOT_DISPATCHED`。
+3. `main` 首次提交訊息為 `chore(M0): initialize AI team governance and roadmap`。暫存前逐檔加入，提交前核對 `git diff --cached --name-only`、`git diff --cached`，只有獲准的四份文件。
+4. GitHub 儲存庫公開，`origin` 指向該儲存庫；成功推送 `main`。從 GitHub 取得遠端 `refs/heads/main` 的完整提交 ID，須與本機 HEAD 一致，核對遠端提交文件清單與四份文件內容。
+5. Worker 如實回報執行狀態、退出碼、完整提交 ID、提交原始內容的 SHA-256、固定版本連結及遠端核對結果。STUDENT-MAIN Brain 自行從 GitHub 讀取並審查受驗內容及公開範圍後，才能判定 `PASS`。
+
+### STOP_IF
+
+- 根目錄或 Owner 帳號無法確認、所在目錄屬其他 Git 專案、已有提交歷史或不同 origin、同名 GitHub 儲存庫已存在。
+- 既有治理規則有衝突、必須覆蓋既有工作才能繼續、暫存範圍含未獲准文件或內容。
+- GitHub 無法存取，或建立、推送、遠端 SHA／檔案內容驗證失敗。
+- 遇上述狀況回報 `BLOCKED`，保留本機工作，記錄遠端是否已建立與是否已推送，交 STUDENT-MAIN 裁定。
+
+## WO-M1-DATA-001
+
+- 狀態：`HOLD / NOT_DISPATCHED`。
+- 責任 Brain：STUDENT-DATA，派工及驗收授權由 STUDENT-MAIN 負責。
+- 先決條件：M0 遠端獨立驗收 `PASS` 並取得 MAIN 正式授權；發單前讀取 GitHub `main` 最新 `AGENTS.md` 並記錄基準 Commit。
+- 範圍：HUST 類別映射與資料切分的唯讀盤點；只讀 Owner 指定的 HUST 資料索引、讀取程式、實驗設定及相關結果。正式工單須列出實際許可路徑及交付方式。
+- 盤點欄位：9→5 類映射、重度故障去向、512 點視窗的實際步長、來源域剩餘 20% 的用途，以及可追溯的標籤與切分樣本數。
+- 證據：記錄可追溯位置（如經授權的檔案相對路徑、程式位置、設定鍵或結果索引）與核對依據；無法確認的欄位記錄 `UNVERIFIED`。
+- STOP_IF：基準 Commit 變更、資料路徑未獲授權、證據矛盾或不可取得；由 Brain 裁定後續。
+
+## Worker 回報格式
+
+後續工單沿用此格式，替換工單 ID、退出碼及證據；不適用的步驟記錄 `NOT_RUN`。
+
+```text
+TYPE: BOUNDED_WORK_ORDER_RETURN
+WORK_ITEM_ID: WO-M0-001
+STATUS: WORKER_COMPLETED | BLOCKED
+ACCEPTANCE: PENDING_MAIN_ACCEPTANCE
+EXIT_CODE_GIT_INIT: <實際值或 NOT_RUN>
+EXIT_CODE_GIT_ADD: <實際值或 NOT_RUN>
+EXIT_CODE_GIT_COMMIT: <實際值或 NOT_RUN>
+EXIT_CODE_GITHUB_CREATE: <CLI 實際值或工具回傳狀態>
+EXIT_CODE_GIT_PUSH: <實際值或 NOT_RUN>
+EXIT_CODE_REMOTE_VERIFY: <CLI 實際值或工具回傳狀態>
+LOCAL_COMMIT_SHA: <git rev-parse HEAD 的完整提交 ID>
+REMOTE_MAIN_SHA: <GitHub main 的完整提交 ID>
+COMMIT_SHA256: <git cat-file commit HEAD 原始位元組的 SHA-256 十六進位摘要>
+GITHUB_REPO_URL: <公開儲存庫連結>
+GITHUB_MAIN_URL: <main 分支連結>
+GITHUB_COMMIT_URL: <Commit 永久連結>
+REMOTE_FILE_URLS: <四份文件固定版本連結>
+REMOTE_VERIFICATION: <提交 ID、檔案清單及內容核對結果>
+BLOCKER: <失敗步驟、原因及本機／遠端狀態；無則 NONE>
+NEXT_WORK_ITEM: WO-M1-DATA-001 / HOLD / NOT_DISPATCHED
+RETURN_TO: STUDENT-MAIN Brain
+```
+
+SHA-256 以保留原始位元組的方式計算。遠端版本比對使用 Git 提交 ID，SHA-256 為附加摘要證據。
+
+## Brain 獨立驗收格式
+
+```text
+TYPE: BOUNDED_WORK_ORDER_ACCEPTANCE
+WORK_ITEM_ID: <受驗工單 ID>
+ACCEPTED_BY: STUDENT-MAIN Brain
+BASELINE_COMMIT_SHA: <工單基準；首次 M0 為 NOT_APPLICABLE>
+REMOTE_MAIN_SHA: <自行從 GitHub 讀取的完整提交 ID>
+REVIEWED_COMMIT_SHA: <受驗提交的完整 ID>
+REMOTE_EVIDENCE: <GitHub 固定版本連結與實際讀取的成果>
+REQUIREMENT_CHECKS: <逐項驗收條件及核對證據>
+PUBLIC_SCOPE_CHECK: <遠端檔案與內容是否符合 Owner 授權>
+ACCEPTANCE: PASS | FAIL | BLOCKED
+FINDINGS: <問題、未確認項目與所需處置；無則 NONE>
+NEXT_WORK_ITEM: <下一工單 ID 與狀態>
+MAIN_AUTHORIZATION: <AUTHORIZED | HOLD / NOT_DISPATCHED>
+```
+
+Brain 必須直接從 GitHub 查核成果，通過驗收並取得 MAIN 授權前不得啟動下一 Worker。

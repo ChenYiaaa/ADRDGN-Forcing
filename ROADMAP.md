@@ -6,10 +6,12 @@
 
 - **目標**：建立四 Brain 分工、循序工單、GitHub `main` 及遠端獨立驗收流程。
 - **輸入**：Owner 核准的 `WO-M0-001`、專案根目錄、Git 狀態及既有治理文件。
-- **交付物**：四份治理文件、公開儲存庫 `ADRDGN-Forcing` 的首次提交及固定版本連結、Worker 回報。
+- **交付物**：四份治理文件、公開儲存庫 `ADRDGN-Forcing` 的首次提交及固定版本連結、Worker 回報。獨立交付項目為四個 Brain 各自的角色設定指令、MAIN 角色確認、DATA／MODEL／PAPER 各自的 `BRAIN_READY_RETURN` 狀態與交接紀錄。
 - **責任 Brain**：STUDENT-MAIN。
-- **驗收**：從 GitHub 讀取 `main` 與首次提交，確認本機與遠端提交 ID 一致、提交範圍恰為四份治理文件、內容符合 Owner 授權及工單，M1 保持 HOLD。
-- **STOP_IF**：根目錄未確認、既有 Git 歷史或不同 origin、同名遠端已存在、文件衝突、公開範圍不符、遠端建立或推送失敗、遠端內容或 SHA 無法驗證。
+- **驗收**：
+  1. 遠端獨立審查：從 GitHub 讀取 `main`、首次提交與受驗治理補件，確認本機與遠端提交 ID 一致、提交範圍恰為四份治理文件、內容符合 Owner 授權及工單。
+  2. 角色確認及交接：獨立確認四個 Brain 各有可直接使用的角色指令、各自獨立對話的角色確認完成，MAIN 已確認角色，DATA／MODEL／PAPER 分別回報 `READY`；審查 DATA、MODEL、PAPER 的開工先決條件與交接規則。M1 保持 `HOLD / NOT_DISPATCHED`，直至 M0 驗收 PASS 且 MAIN 正式授權。
+- **STOP_IF**：根目錄未確認、首次初始化時已有 Git 歷史或不同 origin、首次建立時同名遠端已存在、基準 Commit 變更、文件衝突、公開範圍不符、遠端建立或推送失敗、遠端內容或 SHA 無法驗證、任一 Brain 未完成角色確認及交接。
 - **下一角色**：STUDENT-MAIN 獨立驗收，通過後授權 STUDENT-DATA 正式派工。
 
 ## M1 — HUST、CWRU 資料與任務盤點

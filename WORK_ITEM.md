@@ -11,6 +11,19 @@
 - 四份交付物：`AGENTS.md`（團隊分工、邊界與 Git 規則）、`ROADMAP.md`（M0–M5）、`WORK_ITEM.md`（工單及驗收紀錄）、`DECISIONS.md`（Owner 決策）。
 - 公開範圍：僅四份治理文件。模型程式、資料集、權重、研究結果、論文原稿、審稿原文、本機絕對路徑與憑證留在原處。
 
+### M0 角色確認及交接紀錄
+
+依 STUDENT-MAIN Brain 本次補件工單提供的確認事項，MAIN 已驗證遠端 `main`、首次提交及四份治理文件。補件基準 Commit 為 `ca062426125bd7b17797f1fe291daaa45754868b`。角色與狀態紀錄如下：
+
+| Brain | 角色確認狀態 | 下一步 |
+| --- | --- | --- |
+| STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 直接從 GitHub 獨立審查治理補件、角色確認與交接，判定 M0 驗收後才授權 M1。 |
+| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 M0 PASS 與 MAIN 正式授權 `WO-M1-DATA-001`。 |
+| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 DATA 交付經 MAIN 驗收及正式授權模型工單。 |
+| STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
+
+四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。此補件完成後 M0 仍為 `PENDING_MAIN_ACCEPTANCE`，`WO-M1-DATA-001` 仍為 `HOLD / NOT_DISPATCHED`。
+
 ### 驗收條件
 
 1. 確認專案根目錄、Owner 帳號與全新 Git 歷史，保留仍有效的既有治理規則。
@@ -18,10 +31,11 @@
 3. `main` 首次提交訊息為 `chore(M0): initialize AI team governance and roadmap`。暫存前逐檔加入，提交前核對 `git diff --cached --name-only`、`git diff --cached`，只有獲准的四份文件。
 4. GitHub 儲存庫公開，`origin` 指向該儲存庫；成功推送 `main`。從 GitHub 取得遠端 `refs/heads/main` 的完整提交 ID，須與本機 HEAD 一致，核對遠端提交文件清單與四份文件內容。
 5. Worker 如實回報執行狀態、退出碼、完整提交 ID、提交原始內容的 SHA-256、固定版本連結及遠端核對結果。STUDENT-MAIN Brain 自行從 GitHub 讀取並審查受驗內容及公開範圍後，才能判定 `PASS`。
+6. M0 角色確認與交接為獨立驗收項目：MAIN 審查四份角色設定指令、確認自身角色、核對 DATA／MODEL／PAPER 各自 `READY` 回報及後續開工條件。補件新增 Commit 並推送至 `main`，保留首次提交，禁止 amend 或強制推送。由 MAIN 從 GitHub 獨立審查受驗治理補件後裁定 M0。
 
 ### STOP_IF
 
-- 根目錄或 Owner 帳號無法確認、所在目錄屬其他 Git 專案、已有提交歷史或不同 origin、同名 GitHub 儲存庫已存在。
+- 根目錄或 Owner 帳號無法確認、所在目錄屬其他 Git 專案、首次初始化已有提交歷史或不同 origin、首次建立時同名 GitHub 儲存庫已存在、補件開工前遠端基準 Commit 已變更。
 - 既有治理規則有衝突、必須覆蓋既有工作才能繼續、暫存範圍含未獲准文件或內容。
 - GitHub 無法存取，或建立、推送、遠端 SHA／檔案內容驗證失敗。
 - 遇上述狀況回報 `BLOCKED`，保留本機工作，記錄遠端是否已建立與是否已推送，交 STUDENT-MAIN 裁定。

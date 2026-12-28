@@ -11,7 +11,8 @@
 | D-M0-05 儲存庫 | 專案名為 ADRDGN Forcing，首次建立的公開 GitHub 儲存庫名稱為 `ADRDGN-Forcing`，位於 Owner 授權帳號下。 |
 | D-M0-06 初次治理讀取 | `WO-M0-001` 首次執行時，若遠端 `main` 尚未建立，以 Owner 已核准的工單為依據，先讀取既有治理檔並保留有效規則。首次推送起，發單 Brain 每次須從 GitHub 讀取最新 `main` 的 `AGENTS.md` 並記錄基準 Commit；Worker 開工前核對基準，變更時交 Brain 重新確認。 |
 | D-M0-07 公開授權 | 本次允許公開且推送的文件限 `AGENTS.md`、`ROADMAP.md`、`WORK_ITEM.md`、`DECISIONS.md`。模型程式、資料集、權重、研究結果、論文原稿、審稿原文、本機絕對路徑與憑證留在原處。治理文件的審稿需求採可公開摘要，排除審稿原文與稿件識別資訊。未來擴大公開範圍須由 Owner 另行授權。 |
-| D-M0-08 進度 | M0 提交狀態為 `PENDING_MAIN_ACCEPTANCE`；下一工單 `WO-M1-DATA-001` 為 `HOLD / NOT_DISPATCHED`。 |
+| D-M0-08 進度 | M0 治理文件與四個 Brain 的角色交接已由 MAIN 驗收 `PASS`。 |
 | D-M0-09 Brain 對話與共享治理 | STUDENT-MAIN、STUDENT-DATA、STUDENT-MODEL、STUDENT-PAPER 分別使用獨立對話，並以 GitHub `main` 上的最新治理文件為共用依據。角色確認及交接屬 M0 的獨立交付與驗收項目。公開治理文件記錄角色與狀態，省略私有對話連結。 |
+| D-M1-01 盤點進度 | HUST 盤點通過技術驗收，後續依序進行 CWRU 盤點、資料產製一致性檢查與來源域選模驗證。 |
 
 後續決策變更須可追溯至 Owner 授權，經正式工單執行並由 STUDENT-MAIN 獨立驗收。

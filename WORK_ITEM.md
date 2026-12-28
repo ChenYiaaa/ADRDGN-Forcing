@@ -5,7 +5,7 @@
 - Owner 授權：M0 治理規劃已正式批准，允許建立 Owner 帳號下的公開儲存庫 `ADRDGN-Forcing`，提交與推送四份治理文件。
 - 執行者：MAIN Own Worker（Codex）。
 - 責任與交接：STUDENT-MAIN Brain 獨立審查、判定 `PASS` 及授權下一工單。
-- M0 狀態：`PENDING_MAIN_ACCEPTANCE`。只有 STUDENT-MAIN Brain 能在遠端獨立審查後判定 `PASS`。
+- M0 狀態：`PASS`。STUDENT-MAIN 已獨立驗收四份治理文件及角色交接，受驗提交為 `2e8f8470b007f9b334d337154d3ec73c7f51afc6`。
 - 唯讀範圍：確認 Owner 指定專案根目錄、Git 狀態、既有治理檔；依工單核對 GitHub 帳號及遠端狀態。
 - 寫入範圍：以下四份治理文件、Git 初始化與提交所需的儲存庫中繼資料、此次核准的 GitHub 公開儲存庫。
 - 四份交付物：`AGENTS.md`（團隊分工、邊界與 Git 規則）、`ROADMAP.md`（M0–M5）、`WORK_ITEM.md`（工單及驗收紀錄）、`DECISIONS.md`（Owner 決策）。
@@ -17,12 +17,12 @@
 
 | Brain | 角色確認狀態 | 下一步 |
 | --- | --- | --- |
-| STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 直接從 GitHub 獨立審查治理補件、角色確認與交接，判定 M0 驗收後才授權 M1。 |
-| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 M0 PASS 與 MAIN 正式授權 `WO-M1-DATA-001`。 |
+| STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M1 各工單驗收及交接。 |
+| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 已交付 HUST 盤點，等待 CWRU 正式工單。 |
 | STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 DATA 交付經 MAIN 驗收及正式授權模型工單。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
-四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。此補件完成後 M0 仍為 `PENDING_MAIN_ACCEPTANCE`，`WO-M1-DATA-001` 仍為 `HOLD / NOT_DISPATCHED`。
+四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。
 
 ### 驗收條件
 
@@ -42,13 +42,19 @@
 
 ## WO-M1-DATA-001
 
-- 狀態：`HOLD / NOT_DISPATCHED`。
+- 盤點驗收：`PASS`。STUDENT-MAIN 已核對 DATA 的私下交付。範圍涵蓋資料來源與類別、切窗及分割、任務映射與歷史結果核對。
+- 後續改善：追蹤產製版本與正規化差異、評估視窗重疊影響，並以來源域選模重建基線。改善成效待後續實驗驗證。
 - 責任 Brain：STUDENT-DATA，派工及驗收授權由 STUDENT-MAIN 負責。
 - 先決條件：M0 遠端獨立驗收 `PASS` 並取得 MAIN 正式授權；發單前讀取 GitHub `main` 最新 `AGENTS.md` 並記錄基準 Commit。
 - 範圍：HUST 類別映射與資料切分的唯讀盤點；只讀 Owner 指定的 HUST 資料索引、讀取程式、實驗設定及相關結果。正式工單須列出實際許可路徑及交付方式。
 - 盤點欄位：9→5 類映射、重度故障去向、512 點視窗的實際步長、來源域剩餘 20% 的用途，以及可追溯的標籤與切分樣本數。
 - 證據：記錄可追溯位置（如經授權的檔案相對路徑、程式位置、設定鍵或結果索引）與核對依據；無法確認的欄位記錄 `UNVERIFIED`。
 - STOP_IF：基準 Commit 變更、資料路徑未獲授權、證據矛盾或不可取得；由 Brain 裁定後續。
+
+## WO-M1-DATA-002
+
+- CWRU 資料與任務盤點由 STUDENT-DATA 負責，狀態為 `HOLD / NOT_DISPATCHED`，待 MAIN 完成前一工單遠端核對及正式授權。
+- M1 整體進行中，MODEL 與 PAPER 交接維持 `HOLD`。
 
 ## Worker 回報格式
 
@@ -74,7 +80,7 @@ GITHUB_COMMIT_URL: <Commit 永久連結>
 REMOTE_FILE_URLS: <四份文件固定版本連結>
 REMOTE_VERIFICATION: <提交 ID、檔案清單及內容核對結果>
 BLOCKER: <失敗步驟、原因及本機／遠端狀態；無則 NONE>
-NEXT_WORK_ITEM: WO-M1-DATA-001 / HOLD / NOT_DISPATCHED
+NEXT_WORK_ITEM: <下一工單 ID 與狀態>
 RETURN_TO: STUDENT-MAIN Brain
 ```
 

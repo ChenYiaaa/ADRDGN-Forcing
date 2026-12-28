@@ -51,7 +51,7 @@ STATUS: READY | BLOCKED
 GOVERNANCE_BASELINE_SHA: <實際讀取的完整提交 ID>
 ROLE_CONFIRMED: <職責與權限確認結果>
 BLOCKER: <問題或 NONE>
-NEXT_WORK_ITEM: WO-M1-DATA-001 / HOLD / NOT_DISPATCHED
+NEXT_WORK_ITEM: <依 WORK_ITEM.md 記錄目前工單及授權狀態>
 ```
 
 ### STUDENT-MODEL Brain
@@ -103,6 +103,10 @@ NEXT_WORK_ITEM: HOLD / NOT_DISPATCHED — 等待 MAIN 授權
 ```
 
 MAIN 確認自身角色，接收並核對 DATA、MODEL、PAPER 各自的 `BRAIN_READY_RETURN`，在 `WORK_ITEM.md` 記錄角色與狀態。`READY` 代表已確認角色與交接條件，研究工單仍須依循序授權流程啟動。
+
+## 交接進度
+
+M0 已通過驗收。M1 的 HUST 盤點已完成技術驗收，下一項為 CWRU 盤點。DATA 等待 MAIN 正式工單，MODEL 與 PAPER 待命。各工單的最新狀態見 `WORK_ITEM.md`。
 
 ## 工單與存取邊界
 

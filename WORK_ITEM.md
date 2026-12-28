@@ -18,7 +18,7 @@
 | Brain | 角色確認狀態 | 下一步 |
 | --- | --- | --- |
 | STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M1 各工單驗收及交接。 |
-| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 已交付 HUST 盤點，等待 CWRU 正式工單。 |
+| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | HUST 與 CWRU 盤點均已通過驗收，等待後續工單。 |
 | STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 DATA 交付經 MAIN 驗收及正式授權模型工單。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
@@ -53,8 +53,14 @@
 
 ## WO-M1-DATA-002
 
-- CWRU 資料與任務盤點由 STUDENT-DATA 負責，狀態為 `HOLD / NOT_DISPATCHED`，待 MAIN 完成前一工單遠端核對及正式授權。
-- M1 整體進行中，MODEL 與 PAPER 交接維持 `HOLD`。
+- 盤點驗收：`PASS`。STUDENT-DATA 完成 CWRU 資料與任務盤點及兩次補件。STUDENT-MAIN 已核對私下交付的分割、資料重用、歷史評估及逐任務統計紀錄。
+- 待追蹤：補存私有搜尋索引、追溯歷史版本、統一統計精度與顯示規則。未能確認的項目保留 `UNVERIFIED`。
+
+## M1 結案與 M2 交接
+
+- M1 盤點驗收為 `PASS`，範圍限資料盤點及問題辨識。資料修正與評估協定的有效性待 M2 驗證。
+- MAIN 完成結案提交的遠端核對後進入 M2。依序核對訊號與切分、驗證來源域選模與校準、建立可追溯基線。保留逐類評估所需紀錄於本機。
+- M2 首張工單為 `NOT_DISPATCHED`。MODEL 與 PAPER 交接維持 `HOLD`。
 
 ## Worker 回報格式
 

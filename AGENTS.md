@@ -106,7 +106,7 @@ MAIN 確認自身角色，接收並核對 DATA、MODEL、PAPER 各自的 `BRAIN_
 
 ## 交接進度
 
-M0 已通過驗收。M1 的 HUST 盤點已完成技術驗收，下一項為 CWRU 盤點。DATA 等待 MAIN 正式工單，MODEL 與 PAPER 待命。各工單的最新狀態見 `WORK_ITEM.md`。
+M0 與 M1 資料盤點均已通過驗收。M1 結案同步經 MAIN 遠端核對後進入 M2，先修正資料與評估協定，再驗證基線。各 Worker 等待正式派工，架構優化暫緩。各工單的最新狀態見 `WORK_ITEM.md`。
 
 ## 工單與存取邊界
 

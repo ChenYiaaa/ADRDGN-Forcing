@@ -18,8 +18,8 @@
 | Brain | 角色確認狀態 | 下一步 |
 | --- | --- | --- |
 | STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M2 各工單驗收及交接。 |
-| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | CWRU 資料產製已通過驗收，下一項為 HUST 資料產製與查核。 |
-| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 DATA 交付經 MAIN 驗收及正式授權模型工單。 |
+| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | CWRU 與 HUST 資料產製均已通過驗收，M2 資料修正階段完成。 |
+| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 接續原始模型、數學公式及訓練流程的唯讀稽核。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
 四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。
@@ -73,8 +73,13 @@
 
 ## WO-M2-DATA-003
 
-- Owner 已核准 MAIN 在本次治理同步通過遠端驗收後，向 STUDENT-DATA 派發 HUST 資料產製工單。開工依正式工單與 Data Protocol v1.0 執行。
-- 後續改善包括分別記錄檔案與陣列雜湊、各階段容差及失敗窗數，並整理可獨立核對的私人證據。MODEL 與 PAPER 交接維持 `HOLD`。
+- HUST 資料產製驗收為 `PASS`。MAIN 已核對私人報告中的來源、切分、任務、數值驗證、重建及檔案保護紀錄。M2 資料修正階段完成。
+- 採集身分及跨檔部分訊號共享仍為 `UNVERIFIED`。模型執行期間的資料存取仍待驗證。
+
+## WO-M2-MODEL-001
+
+- Owner 已核准 MAIN 於治理同步通過遠端驗收後派發唯讀稽核工單。由 STUDENT-MODEL 比對原始模型、數學公式與訓練流程，列出資料介面相容性、選模及校準的待改善項目。
+- 本工單限靜態查核。程式修改、訓練、推論、基線重建與 PAPER 交接維持 `HOLD`。
 
 ## Worker 回報格式
 

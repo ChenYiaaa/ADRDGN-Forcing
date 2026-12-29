@@ -106,7 +106,7 @@ MAIN 確認自身角色，接收並核對 DATA、MODEL、PAPER 各自的 `BRAIN_
 
 ## 交接進度
 
-M0 與 M1 資料盤點均已通過驗收。M2 進行中。Data Protocol v1.0 已鎖版，CWRU 與 HUST 資料產製均已通過驗收，M2 資料修正階段完成。STUDENT-MODEL 接續唯讀稽核，程式修改、訓練及論文交接仍暫停。各工單的最新狀態見 `WORK_ITEM.md`。
+M0 與 M1 資料盤點均已通過驗收。M2 進行中。Data Protocol v1.0 已鎖版，CWRU 與 HUST 資料產製均已通過驗收，M2 資料修正階段完成。STUDENT-MODEL 的唯讀稽核已通過驗收，接續制定模型正確性修正規格。程式修改、訓練及論文交接仍暫停。各工單的最新狀態見 `WORK_ITEM.md`。
 
 ## 工單與存取邊界
 

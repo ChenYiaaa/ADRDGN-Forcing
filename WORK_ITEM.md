@@ -17,8 +17,8 @@
 
 | Brain | 角色確認狀態 | 下一步 |
 | --- | --- | --- |
-| STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M1 各工單驗收及交接。 |
-| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | HUST 與 CWRU 盤點均已通過驗收，等待後續工單。 |
+| STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M2 各工單驗收及交接。 |
+| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 資料協定已鎖版，下一項為 CWRU 資料產製與查核。 |
 | STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 DATA 交付經 MAIN 驗收及正式授權模型工單。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
@@ -59,8 +59,17 @@
 ## M1 結案與 M2 交接
 
 - M1 盤點驗收為 `PASS`，範圍限資料盤點及問題辨識。資料修正與評估協定的有效性待 M2 驗證。
-- MAIN 完成結案提交的遠端核對後進入 M2。依序核對訊號與切分、驗證來源域選模與校準、建立可追溯基線。保留逐類評估所需紀錄於本機。
-- M2 首張工單為 `NOT_DISPATCHED`。MODEL 與 PAPER 交接維持 `HOLD`。
+- MAIN 已完成 M1 結案提交的遠端核對，M2 進行中。依序核對訊號與切分、驗證來源域選模與校準、建立可追溯基線。保留逐類評估所需紀錄於本機。
+
+## WO-M2-DATA-001
+
+- 協定設計驗收為 `PASS`。Owner 已核准 Data Protocol v1.0 鎖版。範圍為資料產製、防洩漏與驗證規格，實際產製與測試另案驗收。
+- 待追蹤事項包括訊號來源、分割及重用查核、樣本追溯和來源域選模的存取紀錄。
+
+## WO-M2-DATA-002
+
+- Owner 已核准 MAIN 在遠端驗收通過後向 STUDENT-DATA 派發 CWRU 資料產製工單。實際開工以正式工單為準。
+- HUST 產製、MODEL 與 PAPER 交接維持 `HOLD`。
 
 ## Worker 回報格式
 

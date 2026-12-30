@@ -18,8 +18,8 @@
 | Brain | 角色確認狀態 | 下一步 |
 | --- | --- | --- |
 | STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M2 各工單驗收及交接。 |
-| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | CWRU 與 HUST v1.0 資料產製已驗收，接續離線封裝與等值驗證。 |
-| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 正式資料整合暫停，保留既有程式與測試成果。 |
+| STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 資料產製、衍生封裝及等值驗證均已通過驗收。 |
+| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 依補充工單恢復來源限定讀取整合，保留既有程式與測試成果。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
 四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。
@@ -85,17 +85,21 @@
 | 工單 | 改善項目 | 開工狀態 |
 |---|---|---|
 | WO-M2-MODEL-002 | 制定 Triplet Loss、一致性篩選、Adam、CORAL、H-score、批次大小、來源域選模及校準的修正規格與驗收條件 | `PASS`，規格 v1.0 已鎖版 |
-| WO-M2-MODEL-003 | 在獨立工作區實作新版 Loader、資料角色隔離、Pooled／Macro 評估及單元測試 | `PARTIAL_BLOCKED`，正式來源限定讀取待驗，保留既有成果 |
+| WO-M2-MODEL-003 | 在獨立工作區實作新版 Loader、資料角色隔離、Pooled／Macro 評估及單元測試 | 儲存層前置條件已滿足，依 EXT-01 恢復整合，正式隔離待驗 |
 | WO-M2-MODEL-004 | 修正損失函數、最佳化器及抽樣流程 | `HOLD` |
 | WO-M2-MODEL-005 | 實作來源域選模、校準與權重保存，驗證執行期資料存取 | `HOLD` |
 | WO-M2-MODEL-006 | 重建並驗收修正版 ADRDGN 基線 | `HOLD` |
 
 ## WO-M2-DATA-004
 
-- Owner 核准此工單處理 WO-M2-MODEL-003 的阻塞。MAIN 完成本次治理同步及遠端驗收後，單獨派發給 STUDENT-DATA。
-- 僅 DATA 的獨立離線程序可讀取完整已驗收 MAT、標籤及 Manifest，另建私人 HDF5 衍生檔。按域分檔，檔內按切分及原始類別分組。保留原始資料、歷史模型及全部已驗收成果，禁止重新切窗、正規化或 FFT。
-- 逐樣本核對身分、標籤、切分、型別、形狀與數值。封裝等值驗收與 MODEL 端實際讀取隔離分開驗證。
-- WO-M2-MODEL-003 尚未結案。恢復正式整合須另行授權。模型修改、訓練、推論及 PAPER 交接維持 `HOLD`。
+- 封裝及逐樣本等值驗收為 `PASS`。MAIN 依 DATA Brain 回報及 Owner 核准採認技術驗收結果。Owner 核准 Derived HDF5 Storage v1.0 鎖版。
+- 儲存層預檢通過，完整資料讀取權限未延伸至模型端。既有資料、模型、程式及測試成果須保留。
+
+## WO-M2-MODEL-003-EXT-01
+
+- Owner 核准 MAIN 完成本次遠端驗收後恢復 WO-M2-MODEL-003。限必要 Loader 修改及 CPU 整合測試，使用已驗收 HDF5 與各任務的來源限定索引。
+- 結案條件為正式 Loader 通過 ISO-06、任務與樣本身分核對及回歸測試。若無法證明讀取範圍或發生越權存取，立即停止受影響路徑並回報。
+- 禁止修改模型架構、Loss、Optimizer、AutoRadius 或開放真實 Target Test。訓練、推論、MODEL-004 至 MODEL-006 與 PAPER 交接維持 `HOLD`。完整 CHECK-14 留待 MODEL-005。
 
 ## Worker 回報格式
 

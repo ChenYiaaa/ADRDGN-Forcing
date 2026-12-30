@@ -106,7 +106,7 @@ MAIN 確認自身角色，接收並核對 DATA、MODEL、PAPER 各自的 `BRAIN_
 
 ## 交接進度
 
-M0 與 M1 資料盤點均已通過驗收。M2 進行中。Data Protocol v1.0 已鎖版，CWRU 與 HUST 資料產製均已通過驗收，M2 資料修正階段完成。模型正確性修正規格 v1.0 已鎖版。WO-M2-MODEL-003 正式資料整合暫停，保留現有程式與測試成果。STUDENT-DATA 接續 WO-M2-DATA-004，負責私人離線封裝與逐樣本等值驗證。模型修改、訓練、推論及論文交接仍暫停。各工單的最新狀態見 `WORK_ITEM.md`。
+M0 與 M1 資料盤點均已通過驗收。M2 進行中。Data Protocol v1.0 已鎖版，CWRU 與 HUST 資料產製均已通過驗收，M2 資料修正階段完成。模型正確性修正規格 v1.0 已鎖版。WO-M2-DATA-004 已通過驗收，Derived HDF5 Storage v1.0 已鎖版。STUDENT-MODEL 依補充工單恢復來源域 Loader 整合與 CPU 隔離測試。模型架構、損失函數、最佳化器及 AutoRadius 維持不變。訓練、推論、真實目標測試與論文交接仍暫停。各工單的最新狀態見 `WORK_ITEM.md`。
 
 ## 工單與存取邊界
 

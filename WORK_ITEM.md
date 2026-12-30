@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M2 各工單驗收及交接。 |
 | STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | CWRU 與 HUST 資料產製均已通過驗收，M2 資料修正階段完成。 |
-| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 唯讀稽核已通過驗收，接續制定模型正確性修正規格。 |
+| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 修正規格已通過驗收，接續實作資料載入、隔離與評估。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
 四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。
@@ -84,13 +84,13 @@
 
 | 工單 | 改善項目 | 開工狀態 |
 |---|---|---|
-| WO-M2-MODEL-002 | 制定 Triplet Loss、一致性篩選、Adam、CORAL、H-score、批次大小、來源域選模及校準的修正規格與驗收條件 | MAIN 遠端驗收通過後依正式工單啟動，限規格設計 |
-| WO-M2-MODEL-003 | 整合新版資料載入、資料角色隔離及評估指標 | `HOLD` |
+| WO-M2-MODEL-002 | 制定 Triplet Loss、一致性篩選、Adam、CORAL、H-score、批次大小、來源域選模及校準的修正規格與驗收條件 | `PASS`，規格 v1.0 已鎖版 |
+| WO-M2-MODEL-003 | 在獨立工作區實作新版 Loader、資料角色隔離、Pooled／Macro 評估及單元測試 | MAIN 遠端驗收通過後依正式工單啟動 |
 | WO-M2-MODEL-004 | 修正損失函數、最佳化器及抽樣流程 | `HOLD` |
 | WO-M2-MODEL-005 | 實作來源域選模、校準與權重保存，驗證執行期資料存取 | `HOLD` |
 | WO-M2-MODEL-006 | 重建並驗收修正版 ADRDGN 基線 | `HOLD` |
 
-各工單依序驗收及授權。目前程式修改、訓練、推論與 PAPER 交接維持 `HOLD`。
+各工單依序驗收及授權。WO-M2-MODEL-003 須保留原始模型及已驗收資料。若無法證明現有 MAT 可限定讀取來源域，停止相關載入路徑並回報隔離方案。資料重新封裝、模型架構修改、訓練、推論及 PAPER 交接維持 `HOLD`。
 
 ## Worker 回報格式
 

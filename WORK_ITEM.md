@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M2 各工單驗收及交接。 |
 | STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 資料產製、衍生封裝及等值驗證均已通過驗收。 |
-| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 僅限 EXT-02 合成資料補件，保留既有程式與測試證據。 |
+| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 依 EXT-03 先核對執行偏差，再重驗來源資料隔離。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
 四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。
@@ -85,7 +85,7 @@
 | 工單 | 改善項目 | 開工狀態 |
 |---|---|---|
 | WO-M2-MODEL-002 | 制定 Triplet Loss、一致性篩選、Adam、CORAL、H-score、批次大小、來源域選模及校準的修正規格與驗收條件 | `PASS`，規格 v1.0 已鎖版 |
-| WO-M2-MODEL-003 | 在獨立工作區實作新版 Loader、資料角色隔離、Pooled／Macro 評估及單元測試 | `BLOCKED`，正式資料重驗待 MAIN 裁定 |
+| WO-M2-MODEL-003 | 在獨立工作區實作新版 Loader、資料角色隔離、Pooled／Macro 評估及單元測試 | `BLOCKED`，待 EXT-03 正式重驗及 MAIN 驗收 |
 | WO-M2-MODEL-004 | 修正損失函數、最佳化器及抽樣流程 | `HOLD` |
 | WO-M2-MODEL-005 | 實作來源域選模、校準與權重保存，驗證執行期資料存取 | `HOLD` |
 | WO-M2-MODEL-006 | 重建並驗收修正版 ADRDGN 基線 | `HOLD` |
@@ -97,13 +97,19 @@
 
 ## WO-M2-MODEL-003-EXT-01
 
-- `BLOCKED`。保留功能與回歸證據。已回報底層讀取異常，跨任務隔離及未授權數值陣列零物化尚待證實。正式資料路徑維持停用。
+- `BLOCKED`。保留功能與回歸證據。已回報底層讀取異常，跨任務隔離及未授權數值陣列零物化尚待證實。原路徑維持停用，重驗限 EXT-03 授權範圍。
 
 ## WO-M2-MODEL-003-EXT-02
 
-- `PARTIAL_BLOCKED`。Worker 已回報正常流程、資源釋放與部分合成回歸結果，私人日誌待覆核。僅授權以合成資料補驗與必要的 Loader 修正。
+- Owner 採認 R-01 至 R-05 技術驗收為 `PASS`，僅限受驗合成配置。保留額外參考 FFT 的執行偏差紀錄，實際分支待核。
+
+## WO-M2-MODEL-003-EXT-03
+
+- 治理遠端驗收及 MAIN 派工後，先核對既有程式與執行證據。須確認參考 FFT 未執行，或僅用合法合成 RAW 作等值核對且未改變輸出特徵。無法確認時維持阻塞。
+- 前置條件通過後，僅可唯讀已驗收 HDF5 的任務授權來源資料。兩種 CPU 載入模式均須逐任務重建 Dataset 與 DataLoader，固定 `persistent_workers=False`，禁止跨任務資源重用。
+- 正式重驗禁止額外 FFT、正規化、重新切窗、重新封裝及執行模型。後續另獲授權的模型執行須使用 GPU。
 - ISO-06 研究資料隔離須同時證明來源域限定讀取、樣本與標籤一致、跨任務狀態隔離、未授權數值陣列零物化及目標域零開檔。證據不足或違反任一條件時停止受影響路徑並回報。
-- 合成驗收通過後仍須 MAIN 另行裁定正式重驗。底層儲存隔離獨立追蹤，保留異常與未確認事項，禁止宣稱實體 byte 隔離已通過。
+- 正式重驗及功能回歸須經 MAIN 驗收，才能解除父工單阻塞。底層儲存隔離獨立追蹤，保留異常與未確認事項，禁止宣稱實體 byte 隔離已通過。
 - 禁止修改模型架構、Loss、Optimizer、AutoRadius 或開放真實 Target Test。訓練、推論、MODEL-004 至 MODEL-006 與 PAPER 交接維持 `HOLD`。完整 CHECK-14 留待 MODEL-005。
 
 ## Worker 回報格式

@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M2 各工單驗收及交接。 |
 | STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 資料產製、衍生封裝及等值驗證均已通過驗收。 |
-| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 依 MODEL-004 修正模型核心，限 GPU 合成測試。 |
+| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 依 MODEL-005 先驗收合成流程，再執行受限來源域測試。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
 四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。
@@ -86,8 +86,8 @@
 |---|---|---|
 | WO-M2-MODEL-002 | 制定 Triplet Loss、一致性篩選、Adam、CORAL、H-score、批次大小、來源域選模及校準的修正規格與驗收條件 | `PASS`，規格 v1.0 已鎖版 |
 | WO-M2-MODEL-003 | 在獨立工作區實作新版 Loader、資料角色隔離、Pooled／Macro 評估及單元測試 | `PASS`，已結案，限受驗配置 |
-| WO-M2-MODEL-004 | 依 v1.0 修正模型核心與介面，執行 GPU 合成單元測試 | Owner 已核准，遠端驗收後由 MAIN 派發 |
-| WO-M2-MODEL-005 | 實作來源域選模、校準與權重保存，驗證執行期資料存取 | `HOLD` |
+| WO-M2-MODEL-004 | 依 v1.0 修正模型核心與介面，執行 GPU 合成單元測試 | `PASS`，已結案，限受驗配置 |
+| WO-M2-MODEL-005 | 實作來源域選模、校準與權重保存，驗證執行期資料存取 | Owner 已核准，遠端驗收後由 MAIN 派發 |
 | WO-M2-MODEL-006 | 重建並驗收修正版 ADRDGN 基線 | `HOLD` |
 
 ## WO-M2-DATA-004
@@ -111,9 +111,15 @@
 
 ## WO-M2-MODEL-004
 
-- MAIN 完成遠端驗收並派工後，限既有 Corrected ADRDGN 獨立工作區建立或修改修正版程式。涵蓋 Triplet Loss、Consistency Screening、Adam、CORAL、H-score 介面及 AutoRadius 正確性核對。
-- 依鎖版規格保留原架構、歷史模型與研究成果、已驗收資料及 Loader。模型執行限 GPU 人工合成資料的前向、反向、梯度、最佳化器更新與數值單元測試。GPU 不可用時不得改以 CPU 執行模型。
-- 禁止正式資料訓練、正式推論、超參數搜尋及真實 Target Test。MODEL-005、MODEL-006 與 PAPER 交接維持 `HOLD`。完整 CHECK-14 留待 MODEL-005。
+- `PASS`。Owner 採認受驗 GPU 合成配置的模型核心正確性並核准結案。尚未驗證正式資料性能。
+- 逐 Anchor 的 Mining Index 與初次 Adam Resume 偏差原因仍未確認。MODEL-005 補強索引追溯及連續執行與恢復執行的一致性驗證，保留原始紀錄。
+
+## WO-M2-MODEL-005
+
+- MAIN 遠端驗收及派工後，先以 GPU 完成合成資料全流程驗收，涵蓋來源域選模、AutoRadius 校準、Checkpoint、Resume、Logging 及 CHECK-14。合成驗收未通過時不得開啟正式資料。
+- 通過後只允許 CWRU、HUST 各選 K=2、3、4 各一個代表任務，共六項來源域 Smoke Test，每項累計最多 100 次更新。限該任務授權的來源訓練與驗證資料。
+- 模型運算限 GPU，禁止 CPU 降級。保留已驗收資料、Loader、模型架構及歷史成果。禁止存取真實 Target Test、使用目標標籤選模、正式超參數搜尋及完整基線實驗。
+- 完整基線與正式目標評估須由 MODEL-006 另行授權。MODEL-006 及 PAPER 交接維持 `HOLD`。
 
 ## Worker 回報格式
 

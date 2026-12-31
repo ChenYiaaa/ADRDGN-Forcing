@@ -106,7 +106,7 @@ MAIN 確認自身角色，接收並核對 DATA、MODEL、PAPER 各自的 `BRAIN_
 
 ## 交接進度
 
-M0 與 M1 資料盤點均已通過驗收。M2 進行中。Data Protocol v1.0 已鎖版，CWRU 與 HUST 資料產製均已通過驗收，M2 資料修正階段完成。模型正確性修正規格 v1.0 已鎖版。WO-M2-DATA-004 已通過驗收，Derived HDF5 Storage v1.0 已鎖版。WO-M2-MODEL-003 已結案，ISO-06 Level 1 僅在受驗配置下通過。MAIN 遠端驗收治理更新並派發 WO-M2-MODEL-004 後，STUDENT-MODEL 可在既有獨立工作區修正模型核心。保留原架構、歷史成果、已驗收資料及 Loader。模型執行限 GPU 人工合成資料單元測試。正式訓練、推論、超參數搜尋、真實目標測試及論文交接維持暫停。各工單的最新狀態見 `WORK_ITEM.md`。
+M0 與 M1 資料盤點均已通過驗收。M2 進行中。Data Protocol v1.0 已鎖版，CWRU 與 HUST 資料產製均已通過驗收，M2 資料修正階段完成。模型正確性修正規格 v1.0 已鎖版。WO-M2-DATA-004 已通過驗收，Derived HDF5 Storage v1.0 已鎖版。WO-M2-MODEL-003 已結案，ISO-06 Level 1 僅在受驗配置下通過。WO-M2-MODEL-004 已通過 GPU 合成正確性驗收並結案。MAIN 完成遠端驗收並派發 WO-M2-MODEL-005 後，STUDENT-MODEL 先以合成資料驗收完整訓練流程，通過後才可依工單上限執行來源域 Smoke Test。所有模型運算限 GPU，禁止降級至 CPU。保留原架構、歷史成果、已驗收資料及 Loader。禁止真實目標測試、目標標籤選模、正式超參數搜尋及完整基線實驗。各工單的最新狀態見 `WORK_ITEM.md`。
 
 ## 工單與存取邊界
 

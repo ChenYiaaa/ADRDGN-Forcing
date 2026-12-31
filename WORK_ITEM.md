@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | STUDENT-MAIN | `CONFIRMED` — MAIN 已確認角色 | 負責 M2 各工單驗收及交接。 |
 | STUDENT-DATA | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 資料產製、衍生封裝及等值驗證均已通過驗收。 |
-| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 依 EXT-03 先核對執行偏差，再重驗來源資料隔離。 |
+| STUDENT-MODEL | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 依 MODEL-004 修正模型核心，限 GPU 合成測試。 |
 | STUDENT-PAPER | `READY` — 已各自回報 `BRAIN_READY_RETURN` | 等待 MAIN 正式授權；寫入稿件的研究數字須先經 MAIN 驗收。 |
 
 四個 Brain 的角色設定指令見 `AGENTS.md`。公開紀錄採角色與狀態摘要，私有對話連結依 Owner 授權留於原處。
@@ -85,8 +85,8 @@
 | 工單 | 改善項目 | 開工狀態 |
 |---|---|---|
 | WO-M2-MODEL-002 | 制定 Triplet Loss、一致性篩選、Adam、CORAL、H-score、批次大小、來源域選模及校準的修正規格與驗收條件 | `PASS`，規格 v1.0 已鎖版 |
-| WO-M2-MODEL-003 | 在獨立工作區實作新版 Loader、資料角色隔離、Pooled／Macro 評估及單元測試 | `BLOCKED`，待 EXT-03 正式重驗及 MAIN 驗收 |
-| WO-M2-MODEL-004 | 修正損失函數、最佳化器及抽樣流程 | `HOLD` |
+| WO-M2-MODEL-003 | 在獨立工作區實作新版 Loader、資料角色隔離、Pooled／Macro 評估及單元測試 | `PASS`，已結案，限受驗配置 |
+| WO-M2-MODEL-004 | 依 v1.0 修正模型核心與介面，執行 GPU 合成單元測試 | Owner 已核准，遠端驗收後由 MAIN 派發 |
 | WO-M2-MODEL-005 | 實作來源域選模、校準與權重保存，驗證執行期資料存取 | `HOLD` |
 | WO-M2-MODEL-006 | 重建並驗收修正版 ADRDGN 基線 | `HOLD` |
 
@@ -101,16 +101,19 @@
 
 ## WO-M2-MODEL-003-EXT-02
 
-- Owner 採認 R-01 至 R-05 技術驗收為 `PASS`，僅限受驗合成配置。保留額外參考 FFT 的執行偏差紀錄，實際分支待核。
+- Owner 採認 R-01 至 R-05 技術驗收為 `PASS`，僅限受驗合成配置。保留額外參考 FFT 的執行偏差紀錄，分支已由 EXT-03 核對。
 
 ## WO-M2-MODEL-003-EXT-03
 
-- 治理遠端驗收及 MAIN 派工後，先核對既有程式與執行證據。須確認參考 FFT 未執行，或僅用合法合成 RAW 作等值核對且未改變輸出特徵。無法確認時維持阻塞。
-- 前置條件通過後，僅可唯讀已驗收 HDF5 的任務授權來源資料。兩種 CPU 載入模式均須逐任務重建 Dataset 與 DataLoader，固定 `persistent_workers=False`，禁止跨任務資源重用。
-- 正式重驗禁止額外 FFT、正規化、重新切窗、重新封裝及執行模型。後續另獲授權的模型執行須使用 GPU。
-- ISO-06 研究資料隔離須同時證明來源域限定讀取、樣本與標籤一致、跨任務狀態隔離、未授權數值陣列零物化及目標域零開檔。證據不足或違反任一條件時停止受影響路徑並回報。
-- 正式重驗及功能回歸須經 MAIN 驗收，才能解除父工單阻塞。底層儲存隔離獨立追蹤，保留異常與未確認事項，禁止宣稱實體 byte 隔離已通過。
-- 禁止修改模型架構、Loss、Optimizer、AutoRadius 或開放真實 Target Test。訓練、推論、MODEL-004 至 MODEL-006 與 PAPER 交接維持 `HOLD`。完整 CHECK-14 留待 MODEL-005。
+- `PASS`。Owner 採認 MAIN 對正式重驗及適用回歸案例的驗收。父工單已解除阻塞並結案。
+- ISO-06 Level 1 僅涵蓋受驗來源限定讀取、樣本與標籤一致性、跨任務隔離、未授權數值陣列零物化及目標域零開檔。受驗配置逐任務重建 Dataset 與 DataLoader，固定 `persistent_workers=False`，禁止跨任務資源重用。
+- 保留三項改善紀錄。Level 2 底層異常與未分類事件繼續追蹤，實體 byte 隔離未獲採認。既有參考 FFT 限合法合成資料核對，未改變輸出，正式重驗已停用額外前處理。原回歸清單與適用案例的差額待逐項對照。
+
+## WO-M2-MODEL-004
+
+- MAIN 完成遠端驗收並派工後，限既有 Corrected ADRDGN 獨立工作區建立或修改修正版程式。涵蓋 Triplet Loss、Consistency Screening、Adam、CORAL、H-score 介面及 AutoRadius 正確性核對。
+- 依鎖版規格保留原架構、歷史模型與研究成果、已驗收資料及 Loader。模型執行限 GPU 人工合成資料的前向、反向、梯度、最佳化器更新與數值單元測試。GPU 不可用時不得改以 CPU 執行模型。
+- 禁止正式資料訓練、正式推論、超參數搜尋及真實 Target Test。MODEL-005、MODEL-006 與 PAPER 交接維持 `HOLD`。完整 CHECK-14 留待 MODEL-005。
 
 ## Worker 回報格式
 
